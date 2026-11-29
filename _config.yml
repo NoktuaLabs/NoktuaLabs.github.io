@@ -1,0 +1,2 @@
+# Jekyll (GitHub Pages) ignore les dossiers en point : .well-known sert à la vérification du domaine chez Microsoft.
+include: [".well-known"]
