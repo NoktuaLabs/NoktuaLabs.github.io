@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlackBird — retour de connexion | NoktuaLabs</title>
+<meta name="description" content="Page de retour de la connexion d'un compte de messagerie à BlackBird.">
+<meta name="robots" content="noindex">
+<!-- Le code de connexion est dans l'adresse de cette page : il ne doit suivre aucun lien. -->
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://noktualabs.com/blackbird/retour/">
+<link rel="icon" type="image/png" href="../../assets/badge.png">
+<link rel="stylesheet" href="../../assets/app.css">
+<style>
+main{padding-top:40px}
+main h1{font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 .3em}
+.bouton{display:inline-block;margin-top:.6em;padding:.55em 1.1em;border-radius:10px;background:#F59A34;color:#201405;font-weight:600;text-decoration:none}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="marque" href="../../"><img src="../../assets/badge.png" alt="">NoktuaLabs</a><div class="apps"><a href="../" title="BlackBird"><img src="../../assets/ic-blackbird.png" alt="BlackBird"></a></div></nav>
+
+<main>
+<h1 id="titre">Retour dans BlackBird…</h1>
+
+<div id="retour" hidden>
+<p>BlackBird va s'ouvrir. Vous pouvez fermer cet onglet.</p>
+<p id="aide" hidden>Rien ne se passe ?<br><a class="bouton" id="lien" href="#">Ouvrir BlackBird</a></p>
+</div>
+
+<div id="rien" hidden>
+<p>Cette page termine la connexion d'un compte commencée dans BlackBird.</p>
+<p><a href="../">Découvrir BlackBird</a></p>
+</div>
+
+<noscript><p>Activez JavaScript, puis rechargez cette page.</p></noscript>
+
+<p>Cette page ne garde ni n'envoie rien.</p>
+</main>
+
+<footer><img src="../../assets/badge.png" alt=""><a href="../../">NoktuaLabs</a> · <a href="../">BlackBird</a> · <a href="../confidentialite/">Confidentialité</a></footer>
+
+<script>
+// La réponse du fournisseur (code ou erreur, et le jeton « state » de BlackBird) est transmise
+// telle quelle à l'app par son lien blackbird://. Rien n'est lu ni envoyé ailleurs.
+(function () {
+  var p = new URLSearchParams(location.search);
+  var reponse = (p.has("code") || p.has("error")) && p.has("state");
+  if (!reponse) {
+    document.getElementById("titre").textContent = "BlackBird — retour de connexion";
+    document.getElementById("rien").hidden = false;
+    return;
+  }
+  var cible = "blackbird://retour" + location.search;
+  document.getElementById("retour").hidden = false;
+  document.getElementById("lien").href = cible;
+  // Le code ne reste ni dans la barre d'adresse ni dans l'historique.
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  location.href = cible;
+  setTimeout(function () { document.getElementById("aide").hidden = false; }, 1500);
+})();
+</script>
+</body>
+</html>
