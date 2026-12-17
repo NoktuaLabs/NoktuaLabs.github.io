@@ -20,19 +20,19 @@ main h1{font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-.02em;mar
 
 <main>
 <h1>BlackBird — politique de confidentialité</h1>
-<p class="maj">Dernière mise à jour : 2 décembre 2026</p>
+<p class="maj">Dernière mise à jour : 17 décembre 2026</p>
 
-<p>BlackBird est un client de messagerie pour Mac, édité par NoktuaLabs. Cette page dit ce qu'il lit, où il le garde et à qui il parle. En bref : vos messages restent sur votre Mac et chez votre fournisseur de messagerie. NoktuaLabs ne reçoit aucune de vos données.</p>
+<p>BlackBird est un client de messagerie pour Mac, édité par NoktuaLabs. Cette page dit ce qu'il lit, où il le garde et à qui il parle. En bref : vos messages restent sur votre Mac et chez votre fournisseur de messagerie. NoktuaLabs ne reçoit rien, sauf un diagnostic que vous lui envoyez.</p>
 
 <h2 id="ce-que-blackbird-lit">Ce que BlackBird lit</h2>
 <p>Quand vous ajoutez un compte Google, BlackBird vous demande, par l'écran de connexion de Google, l'accès à :</p>
 <ul>
-<li><b>Gmail</b> : vos messages, fils et libellés, pour les afficher, les rechercher et les ranger. Les gestes que vous faites (lu, archivé, supprimé, déplacé, envoyé) sont transmis à Gmail.</li>
+<li><b>Gmail</b> : vos messages, fils et libellés, pour les afficher, les rechercher, les ranger et être prévenu à leur arrivée. Vos gestes (lu, archivé, supprimé, envoyé…) sont transmis à Gmail.</li>
 <li><b>Les réglages de base de Gmail</b> : signatures et réponse automatique, pour les afficher et les modifier depuis BlackBird.</li>
 <li><b>Les évènements de votre agenda Google</b> : seulement pour inscrire votre réponse à une invitation reçue par message.</li>
-<li><b>L'accès IMAP de Gmail</b>, si vous l'activez : pour être prévenu à l'arrivée d'un message au lieu de demander régulièrement à Google.</li>
+<li><b>Vos contacts et l'annuaire de votre organisation</b> : pour afficher la photo de vos correspondants et retrouver vos adresses d'envoi.</li>
 </ul>
-<p>Pour un compte Outlook, BlackBird demande l'accès équivalent à Microsoft.</p>
+<p>Pour un compte Outlook, BlackBird demande à Microsoft l'accès équivalent.</p>
 <p>Pour un compte Yahoo, BlackBird demande à Yahoo l'accès à vos messages, et à votre agenda seulement pour y inscrire votre réponse à une invitation.</p>
 <p>Pour un autre compte, BlackBird lit vos messages avec l'adresse et le mot de passe que vous lui donnez.</p>
 
@@ -41,6 +41,8 @@ main h1{font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-.02em;mar
 <li>Une copie de vos messages, pièces jointes et réglages est rangée dans votre dossier utilisateur, sur votre Mac. Elle sert à lire et chercher hors connexion.</li>
 <li>Les jetons de connexion à vos comptes sont gardés dans le trousseau de votre Mac. BlackBird ne connaît pas votre mot de passe : vous le saisissez chez Google, Microsoft ou Yahoo. Pour un autre compte, le mot de passe que vous lui donnez est gardé dans ce même trousseau.</li>
 <li>Cette copie est protégée comme vos autres fichiers, par votre session et par FileVault si vous l'avez activé.</li>
+<li>Les résumés sont rédigés sur votre Mac (Apple Intelligence ou modèle téléchargé).</li>
+<li>L'index Spotlight de vos messages reste sur votre Mac ; il se coupe dans les réglages.</li>
 </ul>
 
 <h2 id="a-qui-blackbird-parle">À qui BlackBird parle</h2>
@@ -48,11 +50,16 @@ main h1{font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-.02em;mar
 <li><b>Votre fournisseur de messagerie</b> (Google, Microsoft, Yahoo ou un autre), pour relever, ranger et envoyer vos messages.</li>
 <li><b>GitHub</b>, pour vérifier s'il existe une nouvelle version de BlackBird et la télécharger quand vous l'acceptez.</li>
 <li><b>L'expéditeur d'un message</b>, seulement quand vous le demandez : en affichant ses images, ou en vous désabonnant de sa liste. Les pixels espions sont toujours bloqués.</li>
+<li><b>Mozilla</b>, à l'ajout d'un autre compte : le domaine de votre adresse seulement, pour trouver son serveur.</li>
+<li><b>Hugging Face</b>, pour télécharger le modèle de résumé si vous le choisissez.</li>
 </ul>
-<p>BlackBird ne passe par aucun serveur de NoktuaLabs. Il n'a ni publicité, ni mesure d'audience, ni envoi de statistiques. Vos données ne sont ni vendues, ni transmises à des tiers.</p>
+<p>Tous ces échanges sont chiffrés. BlackBird ne passe par aucun serveur de NoktuaLabs. Il n'a ni publicité, ni mesure d'audience, ni envoi de statistiques. Vos données ne sont ni vendues, ni transmises à des tiers.</p>
+
+<h2 id="diagnostic">Diagnostic</h2>
+<p>Pour signaler un problème, vous pouvez exporter un diagnostic depuis les réglages et nous l'envoyer. Il contient le journal et vos réglages, adresses et objets masqués, jamais le texte de vos messages. Il est chiffré pour NoktuaLabs seul et ne sert qu'à résoudre ce problème.</p>
 
 <h2 id="donnees-google">Données reçues des API Google</h2>
-<p>L'usage et le transfert à toute autre application des informations reçues des API Google respectent la <a href="https://developers.google.com/terms/api-services-user-data-policy">règle sur les données utilisateur des services d'API Google</a> (Google API Services User Data Policy), y compris les exigences d'utilisation limitée (Limited Use). Ces données servent uniquement aux fonctions de BlackBird que vous utilisez. Elles ne servent pas à la publicité et ne servent pas à entraîner des modèles d'intelligence artificielle.</p>
+<p>L'usage et le transfert à toute autre application des informations reçues des API Google respectent la <a href="https://developers.google.com/terms/api-services-user-data-policy">règle sur les données utilisateur des services d'API Google</a> (Google API Services User Data Policy), y compris les <a href="https://developers.google.com/terms/api-services-user-data-policy#limited-use">exigences d'utilisation limitée</a> (Limited Use). Elles servent uniquement aux fonctions de BlackBird que vous utilisez : ni vente, ni publicité, ni entraînement de modèles d'IA. Personne chez NoktuaLabs ne les lit, hors diagnostic que vous envoyez.</p>
 
 <h2 id="retirer-l-acces">Retirer l'accès et effacer vos données</h2>
 <ul>
